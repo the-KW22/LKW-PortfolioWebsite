@@ -1,5 +1,5 @@
 import type { Project } from "../types";
-import { placeholderMedia } from "./media";
+import { shot } from "./media";
 import { asteroidDetailXray, asteroidHeroXray, asteroidRegistryXray } from "./xray";
 
 // Sources: AsteroidUI README, CONTEXT.md, registry.json, git history (checked 2026-11-26). Label as in progress.
@@ -20,6 +20,8 @@ export const asteroidui: Project = {
     { name: "TypeScript" },
     { name: "Next.js" },
     { name: "Vite" },
+    { name: "Tailwind CSS" },
+    { name: "GSAP" },
     { name: "shadcn registry" },
   ],
   links: {
@@ -34,13 +36,15 @@ export const asteroidui: Project = {
   ],
   xray: "deep",
   caseStudy: {
-    // TODO(owner): 3-5 screenshots (or approve capturing them from the live site).
-    hero: { ...placeholderMedia("AsteroidUI catalog (screenshot coming)"), xray: asteroidHeroXray },
+    // Screenshots captured from the live site on 2026-11-29 (docs/handoff/asteroidui.md).
+    hero: {
+      ...shot("/images/projects/asteroidui/asteroidui-hero.webp", "AsteroidUI's component catalog: the heading Particles with a sidebar of nine components and a grid of cards, each with a live preview", 1600, 900),
+      xray: asteroidHeroXray,
+    },
     // DRAFT captions
     gallery: [
-      { caption: "Component catalog", media: placeholderMedia("AsteroidUI catalog page (screenshot coming)") },
-      { caption: "A component page with live examples", media: { ...placeholderMedia("AsteroidUI component detail (screenshot coming)"), xray: asteroidDetailXray } },
-      { caption: "Registry install", media: { ...placeholderMedia("AsteroidUI registry install (screenshot coming)"), xray: asteroidRegistryXray } },
+      { caption: "A component page with live preview and settings", media: { ...shot("/images/projects/asteroidui/asteroidui-detail.webp", "AsteroidUI's Button page: a live preview beside a Customize panel with style, size and animation settings, and a Copy for agent button", 1600, 900), xray: asteroidDetailXray } },
+      { caption: "Usage code and registry install", media: { ...shot("/images/projects/asteroidui/asteroidui-registry.webp", "AsteroidUI's Button page lower down: a usage code block that matches the preview and an install command that adds the component from the registry", 1600, 900), xray: asteroidRegistryXray } },
     ],
     story: [
       {

@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 import { shot } from "./media";
 
-// Sources: CV v5 ("UI and marketing site designs"), implementation plan section 4, the public repo's package.json (checked 2026-11-26).
+// Sources: docs/handoff/brickly.md (2026-11-29), CV v5 ("UI and marketing site designs"), implementation plan section 4, the public repo's package.json (checked 2026-11-26).
 // The v2 description and tags were copied from Moonwave, so they are not reused here.
 // Media: copied from the v2 assets into public/images/projects/brickly/.
 export const brickly: Project = {
@@ -13,10 +13,10 @@ export const brickly: Project = {
   year: null, // hidden by owner decision (2026-11-26); nothing renders a year
   tagline: "Real-estate marketing site", // DRAFT
   summary: "A responsive real-estate marketing site with a glass-style hero, property listings, agent profiles and a journal. A self-initiated design and build exercise with sample content, not a client project.",
-  role: "Designed and built the site.", // DRAFT: from the CV ("UI and marketing site designs"); owner to add whether AI tools were used
+  role: "Designed and built the site, using an AI video tool for the hero video.", // DRAFT: owner confirmed Higgsfield on 2026-11-29
   stack: [
-    // From the public repo's package.json (React, Vite, TypeScript, Tailwind CSS, GSAP, Motion, Lenis).
-    // TODO(owner): did you use AI image or video tools for the hero, as for Moonwave? If so add them here.
+    // From the public repo's package.json (React, Vite, TypeScript, Tailwind CSS, GSAP, Motion, Lenis); GSAP and Motion are used in src/App.tsx.
+    // The hero video was made with Higgsfield (owner confirmed 2026-11-29).
     { name: "React" },
     { name: "Vite" },
     { name: "TypeScript" },
@@ -24,6 +24,7 @@ export const brickly: Project = {
     { name: "GSAP" },
     { name: "Motion" },
     { name: "Lenis" },
+    { name: "Higgsfield", ai: true },
   ],
   links: {
     live: "https://real-estate-web-design-gray.vercel.app",
@@ -69,10 +70,11 @@ export const brickly: Project = {
       {
         id: "approach",
         title: "The approach",
-        // DRAFT: from the screenshots and the repo's package.json. The design reasoning is still needed from the owner.
+        // DRAFT: from the screenshots and the repo (docs/handoff/brickly.md). The design reasoning is still needed from the owner.
         lead: "A real-estate marketing site that leads with a frosted-glass hero and moves through listings, agent profiles and a journal.",
         paragraphs: [
-          "The site is built with React, Vite, TypeScript and Tailwind CSS, with GSAP and Motion for animation and Lenis for smooth scrolling.", // DRAFT (repo package.json)
+          "The site is built with React, Vite, TypeScript and Tailwind CSS, with GSAP and Motion for animation and Lenis for smooth scrolling. The hero video was made with Higgsfield.", // DRAFT (repo package.json)
+          "The libraries split the work. As you scroll, Motion scales and darkens the hero video, reveals sections and counts the figures up. GSAP runs the endless loop of neighbourhood names.", // DRAFT (src/App.tsx)
         ],
         draft: true,
       },
@@ -81,7 +83,7 @@ export const brickly: Project = {
         title: "The outcome",
         // DRAFT
         lead: "A responsive marketing site, live on Vercel.",
-        paragraphs: [], // TODO(owner): what you learned, or what you would change (checklist)
+        paragraphs: [], // TODO(owner): what you learned, or what you would change
         draft: true,
       },
     ],

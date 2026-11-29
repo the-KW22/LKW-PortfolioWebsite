@@ -4,8 +4,9 @@ import { shot } from "./media";
 // Sources: CV v5 ("UI and marketing site designs"), v2 project data, the public repo's package.json (checked 2026-11-26).
 // Media: copied from the v2 assets into public/images/projects/moonwave/ (full-page screenshot cut
 // into four 1600px crops, plus the v2 screen recording).
-// Stack: Vite, React, TypeScript, Tailwind CSS and Lenis are in the repo's package.json; Nano Banana and Kling are the v2 tags.
-// TODO(owner): the CV also lists GSAP and Framer Motion for the three sites, but neither is in this repo's dependencies.
+// Stack: Vite, React, TypeScript, Tailwind CSS and Lenis are in the repo's package.json. GSAP and Motion are NOT used here (checked
+// 2026-11-29, docs/handoff/moonwave.md), so the CV's claim for this site is wrong. The owner confirmed the hero video was made with Higgsfield.
+// TODO(owner): were Nano Banana and Kling (the v2 tags) used for the hero poster or other stills? Only Higgsfield is confirmed.
 export const moonwave: Project = {
   slug: "moonwave",
   order: 3,
@@ -15,15 +16,14 @@ export const moonwave: Project = {
   year: null, // hidden by owner decision (2026-11-26); nothing renders a year
   tagline: "Creative studio marketing site with scroll-driven animation", // DRAFT
   summary: "A responsive marketing site for a fictional creative studio, built around a full-screen animated hero and smooth scrolling. A self-initiated design and build exercise with sample content, not a client project.",
-  role: "Designed and built the site, using AI tools for the hero imagery and video.", // DRAFT: from the CV ("UI and marketing site designs") and the v2 tags (Nano Banana, Kling)
+  role: "Designed and built the site, using an AI video tool for the hero video.", // DRAFT: from the CV and the owner's confirmation of Higgsfield
   stack: [
     { name: "React" },
     { name: "Vite" },
     { name: "TypeScript" },
     { name: "Tailwind CSS" },
     { name: "Lenis" },
-    { name: "Nano Banana", ai: true },
-    { name: "Kling", ai: true },
+    { name: "Higgsfield", ai: true },
   ],
   links: {
     live: "https://music-studio-web-design.vercel.app",
@@ -69,10 +69,11 @@ export const moonwave: Project = {
       {
         id: "approach",
         title: "The approach",
-        // DRAFT: from the screenshots, the CV and the repo's package.json. How the animation works is still needed from the owner.
+        // DRAFT: from the screenshots and the repo (docs/handoff/moonwave.md).
         lead: "A single-page marketing site for a creative studio, opening on a full-screen animated hero and scrolling through studio, about, journal and contact sections.",
         paragraphs: [
-          "The site is built with React, Vite, TypeScript and Tailwind CSS, with Lenis for smooth scrolling. The hero imagery and video were made with AI tools (Nano Banana and Kling).", // DRAFT (repo package.json, v2 tags)
+          "The site is built with React, Vite, TypeScript and Tailwind CSS, with Lenis for smooth scrolling. The hero video was made with Higgsfield and compressed with ffmpeg; the photos are compressed with sharp.", // DRAFT (repo package.json, scripts)
+          "Sections reveal on scroll through an IntersectionObserver and CSS, with staggered delays and no animation library. The glass-style buttons are plain CSS (translucent background, backdrop blur, gradient border), and animation is switched off for visitors who prefer reduced motion.", // DRAFT (src/App.tsx, src/index.css)
         ],
         draft: true,
       },
@@ -81,7 +82,7 @@ export const moonwave: Project = {
         title: "The outcome",
         // DRAFT
         lead: "A responsive marketing site, live on Vercel.",
-        paragraphs: [], // TODO(owner): what you learned, or what you would change (checklist)
+        paragraphs: [], // TODO(owner): what you learned, or what you would change
         draft: true,
       },
     ],

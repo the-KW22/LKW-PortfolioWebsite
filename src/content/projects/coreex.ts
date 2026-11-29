@@ -1,5 +1,5 @@
 import type { Project } from "../types";
-import { placeholderMedia } from "./media";
+import { shot } from "./media";
 import { coreexEditorXray, coreexHeroXray, coreexSearchXray, coreexTokensXray } from "./xray";
 
 // Sources: CV v5 (Projects), CoreEx README, ADRs 0001-0014, backend source (checked 2026-11-26, repo at v0.23.1).
@@ -43,15 +43,20 @@ export const coreex: Project = {
   ],
   xray: "deep",
   caseStudy: {
-    // TODO(owner): hero screenshot and 4-7 gallery screens (assets checklist section 4, CoreEx).
-    hero: { ...placeholderMedia("CoreEx main screen (screenshot coming)"), xray: coreexHeroXray },
-    // DRAFT captions: this screen list is the suggestion in the assets checklist, not confirmed screens.
+    // Screenshots: a seeded local demo account with invented content, not production data (docs/handoff/coreex.md).
+    hero: {
+      ...shot("/images/projects/coreex/coreex-hero.webp", "CoreEx's main screen: a grid of notes, applications and files, with the quick-find palette open", 1600, 900),
+      xray: coreexHeroXray,
+    },
+    // DRAFT captions.
     gallery: [
-      { caption: "Notes editor", media: { ...placeholderMedia("CoreEx notes editor (screenshot coming)"), xray: coreexEditorXray } },
-      { caption: "Knowledge graph", media: placeholderMedia("CoreEx knowledge graph (screenshot coming)") },
-      { caption: "Semantic search", media: { ...placeholderMedia("CoreEx search (screenshot coming)"), xray: coreexSearchXray } },
-      { caption: "Chat with tools", media: placeholderMedia("CoreEx chat (screenshot coming)") },
-      { caption: "MCP access tokens", media: { ...placeholderMedia("CoreEx MCP token screen (screenshot coming)"), xray: coreexTokensXray } },
+      { caption: "Notes editor", media: { ...shot("/images/projects/coreex/coreex-editor.webp", "CoreEx's Markdown note editor with autosave, tags, backlinks and a mini graph of linked notes", 1600, 900), xray: coreexEditorXray } },
+      { caption: "Knowledge graph", media: shot("/images/projects/coreex/coreex-graph.webp", "CoreEx's knowledge graph: notes joined by links, with a folder filter", 1600, 900) },
+      { caption: "Search by words and by meaning", media: { ...shot("/images/projects/coreex/coreex-search.webp", "CoreEx search returning word matches with highlights and meaning-based matches", 1600, 900), xray: coreexSearchXray } },
+      // Labelled mock: the sample answer is not a live model response and the banner must stay visible (owner approved 2026-11-29).
+      { caption: "Chat (illustration: sample answer, not a live response)", media: shot("/images/projects/coreex/coreex-chat.webp", "Illustration of CoreEx's Chat panel answering a question from the user's notes, labelled as a mock", 1600, 900) },
+      { caption: "Access tokens for AI agents", media: { ...shot("/images/projects/coreex/coreex-tokens.webp", "CoreEx's access tokens screen, where AI agents are given revocable access through MCP", 1600, 900), xray: coreexTokensXray } },
+      { caption: "Job application board", media: shot("/images/projects/coreex/coreex-career.webp", "CoreEx's job application board, one column per stage", 1600, 900) },
     ],
     story: [
       {

@@ -19,6 +19,13 @@ Decided after reading the Phase 7 and Phase 9 reports, and applied in the same s
 9. **AsteroidUI** links `https://asteroid-ui.vercel.app` as "Live site" with an "In progress" label next to GitHub.
 10. **Contact:** no reply-time line (`site.replyTime` stays `null`, nothing renders).
 
+## Update 2026-11-29: project agents delivered (details in `docs/handoff/`)
+
+- **Done:** CoreEx (7 screenshots plus extras) and AsteroidUI (3) are placed and the X-ray boxes are re-aligned to the real screens. The CoreEx Edge Function name is already changed (`docs/handoff/coreex.md` section 2). The CoreEx and AsteroidUI numbers were re-verified.
+- **Chat screenshot is a labelled mock** (you approved it): the caption says so and the banner must stay visible.
+- **Corrections applied:** PetCare's design is not original, so the site now says it is a reference design rebuilt in code. Moonwave and Brickly name Higgsfield. Moonwave's stack no longer claims GSAP or Framer Motion (none are used); Brickly does use GSAP and Motion.
+- **Still needs you:** why CoreEx exists, what you learned (all five projects), whether Nano Banana or Kling were used for Moonwave stills, approval of every `DRAFT` text, and the public-repo cleanups listed in each handoff file.
+
 ## 1. Still open
 
 1. **CoreEx Edge Function name.** The career wiki says an Edge Function name must change before a repo goes public. Please confirm that is done.
