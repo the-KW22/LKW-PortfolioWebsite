@@ -34,3 +34,8 @@
 - Created: sources/2026-11-27-issues-5-6-7-11-redesign
 - Updated: ver3-redesign, ver3-owner-decisions, agent-workflow, open-follow-ups, index
 - Notes: "#5, #6, #7 skipped and #11 not started" (ver3-owner-decisions) and "Still open: #5, #6, #7, #11" (open-follow-ups) are recorded under `## History`.
+
+## [2026-11-27] ingest | 2026-11-27-issues-12-to-20-polish
+- Created: sources/2026-11-27-issues-12-to-20-polish
+- Updated: ver3-redesign, ver3-owner-decisions, agent-workflow, code-quality, deployment-vercel, open-follow-ups, index
+- Notes: the hero X-ray lens in ver3-redesign and ver3-owner-decisions, and the push state in open-follow-ups (`bc610d9..8156816`), are recorded under `## History`.

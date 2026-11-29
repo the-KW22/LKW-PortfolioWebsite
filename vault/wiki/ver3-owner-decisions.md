@@ -1,7 +1,7 @@
 ---
 type: decision
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md]
+sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Ver 3.0 owner decisions
 
@@ -45,8 +45,19 @@ Each option was proposed and the owner picked one ([[2026-11-27-issues-5-6-7-11-
 ## Contact
 Form needs only two env vars ([[contact-form]]); a rate-limit service is optional.
 
+## Polish decisions (2026-11-27, issues #12 to #20)
+From the owner's review screenshots ([[2026-11-27-issues-12-to-20-polish]]).
+- Remove the hero X-ray lens cursor; keep case-study X-ray.
+- Highlight and title-case the role titles in About.
+- Atlas drag cursor reads "‹ DRAG ›" (the owner wanted the word in the centre).
+- Experience must always show the company name above the projects; the university goes on its own row in Studies.
+- Tech Stack: no numbers beside card labels; labels coloured (violet or the other accent).
+- Services should be an overview that fits one screen instead of scrolling.
+- Process choice: fix each with a Haiku 5.5 subagent, commit per issue, no checking during the fixes; verification, push and closing came afterwards on request.
+
 ## History
 - 2026-11-27: "#5, #6 and #7 skipped for now, #11 not started" is out of date; all four were done in a later session (see above).
 
 ## Not yet decided
 Placeholders do not fail the production build; they are listed by `npm run check:launch` instead (decide before launch). See [[open-follow-ups]] for the issues the owner raised on 2026-11-27.
+- 2026-11-27: the hero X-ray lens cursor in "Hero (2026-11-27)" and the line "Atlas + kinetic warp + X-ray concept" are partly superseded: the lens was removed from the hero (#13). See [[2026-11-27-issues-12-to-20-polish]].

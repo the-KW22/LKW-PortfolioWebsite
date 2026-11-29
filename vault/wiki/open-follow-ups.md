@@ -1,7 +1,7 @@
 ---
 type: how-to
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md]
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Open follow-ups
 
@@ -29,7 +29,11 @@ sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-
 ## Agent workflow (2026-11-27)
 - [[agent-workflow]] was used for issues #2 to #10 (Haiku fixes, each re-verified by the main agent); tune the Haiku/Sonnet thresholds after more tasks. Review is not mandatory for trivial and simple tiers. The later rebuilds (#5, #6, #7, #11) were done by the main agent directly, without review; see [[agent-workflow]].
 
+- Closed 2026-11-27 (third session), each with a GitHub comment: #12 hero header clearance (`87b20d1`, `f4e9def`), #13 hero x-ray removed (`a8d8393`), #14 About titles (`3e80ae2`), #15 Atlas "‹ DRAG ›" cursor (`ef8174d`, `5bce31a`), #16 Experience company name while pinned (`cbfe836`), #17 Studies university row (`a14f03c`), #18 Tech Stack labels (`a995499`), #19 Services one screen (`745cd15`), #20 Contact "g" (`345fc3a`, `05bc10f`). Pushed up to `f4e9def`; the owner confirmed all nine on the Vercel preview. **No GitHub issues are open.** Details: [[2026-11-27-issues-12-to-20-polish]].
+- New from that session: #14 highlights every "AI" in the About paragraph (needs phrase matching in `SplitText.tsx`); #18 labels are a dim lime (owner may want stronger or violet); Contact entrance animation not checked with the larger mask padding; Services not checked at other short laptop heights, tablet or touch; no code review run.
+
 ## History
 - 2026-11-27: replaced "Commit `2896cdc` is not pushed" (it is in the history pushed with `redesign-v3`); removed the item about listing extra Vercel projects (ver 3.0 features CoreEx, AsteroidUI, Moonwave, Brickly and PetCare; the Portfolio Landing Page, `landing-page-design01`, was deliberately dropped). See [[2026-11-27-ver3-redesign-build]].
 - 2026-11-27: "#1 not committed and not closed" is out of date. #1 is closed and `redesign-v3` is pushed (50264b9..bc610d9). See [[2026-11-27-issues-2-to-10]].
 - 2026-11-27: "Still open: #5, #6, #7, #11" is out of date; all four are closed. See [[2026-11-27-issues-5-6-7-11-redesign]].
+- 2026-11-27: "`redesign-v3` pushed ... (`bc610d9..8156816`)" is out of date; it is now pushed up to `f4e9def` (still no pull request). See [[2026-11-27-issues-12-to-20-polish]].

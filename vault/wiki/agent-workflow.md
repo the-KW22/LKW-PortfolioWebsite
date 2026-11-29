@@ -1,7 +1,7 @@
 ---
 type: decision
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-agents-md-nextjs-warning.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md]
+sources: [raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-agents-md-nextjs-warning.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Agent workflow
 
@@ -37,3 +37,6 @@ Thresholds may need tuning ([[open-follow-ups]]).
 - Issues #2 to #10 (2026-11-27): the owner chose Haiku for each fix. Every result was re-verified by the main agent before commit ([[2026-11-27-issues-2-to-10]]).
 - The first Haiku version of the ruler drag failed in testing: a native link drag cancelled the pointer stream. The main agent made that one-line fix itself (`onDragStart` preventDefault, a trivial-tier change) before the commit, so Haiku was not retried.
 - Issues #5, #6, #7 and #11 and the drag-cursor fix (2026-11-27, later session): the main agent wrote all the code itself, with no Haiku or Sonnet subagent, although the routing table sends standard-tier work to Sonnet. The owner picked a direction first for each; verification was eslint, the build and a preview check. `ponytail-review` and `code-review` were not run ([[2026-11-27-issues-5-6-7-11-redesign]]). Decide whether that is acceptable or whether these should be reviewed after the fact.
+
+- Issues #12 to #20 (2026-11-27, third session): one subagent per issue, sequentially, each committing its own change. Haiku 5.5 did seven; Sonnet 5.5 did #16 and #19 (layout and scroll diagnosis, standard tier). The owner said not to check during the fixes, so no subagent ran lint, build or preview; the main agent verified afterwards on request. Two fixes (#12, #20) were wrong or too weak and were caught only on the owner's Vercel preview; the main agent then fixed both itself. No review skill was run ([[2026-11-27-issues-12-to-20-polish]]).
+- Lesson: for CSS and layout fixes, a brief that says "no checking" is a false saving. At minimum check the owner's real window size (about 1900x850), a shorter laptop size, and, for clipping, which edge clips.

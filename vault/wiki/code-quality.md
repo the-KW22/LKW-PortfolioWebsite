@@ -1,7 +1,7 @@
 ---
 type: how-to
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md]
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Code quality
 
@@ -27,3 +27,8 @@ After deleting a route, stale `.next/types/validator.ts` breaks `tsc` and `build
 
 ## History
 - 2026-11-27: added the ver 3.0 section; the ver 2.0 section is unchanged but its files now live under `src/app/v2/_components`.
+
+## Visual-fix checks (2026-11-27)
+- Check layout fixes at the owner's real window size (their screenshots are about 1900x850) and at 1366x768; a fix that passes at one size can sit on an edge (#12 passed by 8px at 1891x837 and failed at 1900x850).
+- Clipped text: set `overflow: visible` on the suspect mask in the browser to find which edge clips before adding padding (#20 was clipped on the left, not the bottom).
+- `npm run lint` reports about 1,750 errors from generated output; `npx eslint src` is the useful check (clean after #12 to #20). See [[2026-11-27-issues-12-to-20-polish]] and [[open-follow-ups]].

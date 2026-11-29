@@ -1,7 +1,7 @@
 ---
 type: architecture
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md]
+sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Ver 3.0 redesign
 
@@ -17,7 +17,7 @@ sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-2
 Dark only. Violet `#8b7bff` (brand) and lime `#c6f432` (AI, live status, X-ray). Fonts: Inter Tight, Instrument Serif (accent word), JetBrains Mono (labels). No portrait, no 3D laptop. Sound, terminal mode and Konami code were cut from v1.
 
 ## Home page (one scroll, section ids in `src/content/sections.ts`)
-Hero (dust-to-blueprint WebGL scene with an X-ray lens cursor, CSS fallback; see [[ver3-owner-decisions]]) -> About -> Personal projects (Atlas) -> Experience -> Tech stack (3D ring on desktop, grid elsewhere) -> Services -> Contact -> footer. Header is a "ruler" section scanner with a KL clock; menu is full screen; custom cursor, magnetic buttons, no preloader, Lenis + GSAP ScrollTrigger as the only scroll system.
+Hero (dust-to-blueprint WebGL scene, CSS fallback; no cursor lens since #13; see [[ver3-owner-decisions]]) -> About -> Personal projects (Atlas) -> Experience -> Tech stack (3D ring on desktop, grid elsewhere) -> Services -> Contact -> footer. Header is a "ruler" section scanner with a KL clock; menu is full screen; custom cursor, magnetic buttons, no preloader, Lenis + GSAP ScrollTrigger as the only scroll system.
 
 ## Stack and layout
 Next.js App Router, React 19, Tailwind 4, GSAP, Lenis, three + @react-three/fiber (hero only, lazy loaded). New site in `src/app/(site)/`; components in `src/components/{shell,motion,atlas,case,xray,warp,sections/home}`; typed content in `src/content` (projects, experience, skills, home copy, site config). See [[site-structure]].
@@ -46,5 +46,16 @@ Direction for each was proposed and picked by the owner ([[ver3-owner-decisions]
 ## Docs in the repo
 `docs/v3-implementation-plan.md`, `docs/v3-design-spec.md`, `docs/v3-design-spec-review.md`, `docs/v3-assets-checklist.md`, `docs/v3-owner-todo.md`, `docs/v3-qa-report.md`, `docs/reference.md`, mockups in `docs/mockups/` (`home.html` is the approved reference), hero lab in `docs/mockups/hero-lab/`, hero plan in `docs/v3-hero-scene-plan.md`.
 
+## Polish fixes (2026-11-27, issues #12 to #20)
+Details in [[2026-11-27-issues-12-to-20-polish]].
+- **Hero:** content starts below the header row; the heading is capped by height as well as width, `clamp(40px,min(10.5vw,19svh),176px)`, so it cannot overflow under the header on wide, shorter windows. The cursor X-ray lens (and its lime data packets) was removed; X-ray remains on case studies.
+- **About:** "Full-Stack Developer" and "AI Engineer" are highlighted in the violet serif italic (every "AI" in the paragraph is highlighted, because `SplitText` matches single words).
+- **Experience:** while the NM Media projects pin, the stage shows "04 / Experience · {organisation}" above the rail; the Studies entry puts the university on its own row.
+- **Tech stack:** no counts; group labels are lime.
+- **Services:** from the `lg` breakpoint the section is one screen tall (`lg:h-svh`, two equal rows, sizes scale with `svh`); `SectionHead` has a `tight` prop.
+- **Atlas drag cursor:** a 64px hollow ring reading "‹ DRAG ›" on one line.
+- **Contact:** the `SplitText` masks in the heading have `pl-[0.2em] -ml-[0.2em]` so the italic "g" tail is not clipped on the left.
+
 ## History
 - 2026-11-27: the hero is no longer a WebGL grid floor with cursor tilt. It is the dust-to-blueprint scene (see [[ver3-owner-decisions]]). The preloader (first visit only) was removed. See [[2026-11-27-hero-scene-rebuild]].
+- 2026-11-27: the hero no longer has the X-ray lens cursor (removed in issue #13); X-ray now exists only on case studies. Section descriptions above that mention a hero lens are out of date. The Tech Stack count next to each label was removed (#18). See [[2026-11-27-issues-12-to-20-polish]].

@@ -1,7 +1,7 @@
 ---
 type: architecture
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md]
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Deployment (Vercel)
 
@@ -18,3 +18,6 @@ Analytics and Speed Insights are wired in the layout. Launch (merge to `main`) i
 
 ## History
 - 2026-11-27: the project name was recorded as `lkw-portfolio-website-v2` on 2026-11-25; deployments now report `lkw-portfolio-website`. Contact variables added to the list. See [[2026-11-27-ver3-redesign-build]].
+
+## Debugging a preview (2026-11-27)
+Preview URLs sit behind Vercel Authentication (a plain request returns 302). The Vercel MCP tool `web_fetch_vercel_url` fetches such a page by creating a temporary share link (about 23 hours), so ask the owner first. The GitHub deployment status (`gh api repos/<owner>/<repo>/deployments/<id>/statuses`) shows whether a commit's preview built. If the served HTML contains the new classes, the code is live and the fix itself is the problem; otherwise suspect a stale tab or an older deployment URL ([[2026-11-27-issues-12-to-20-polish]]).

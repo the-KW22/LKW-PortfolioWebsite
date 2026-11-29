@@ -1,7 +1,7 @@
 ---
 type: overview
 updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-agents-md-nextjs-warning.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md]
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-27-agents-md-nextjs-warning.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
 ---
 # Wiki index
 
@@ -10,7 +10,7 @@ Schema and operations: `vault/CLAUDE.md`. Chronology: [[log]].
 ## Pages
 - [[overview]]: what the site is, status (ver 2.0 live, ver 3.0 in progress), stack, working rules.
 - [[agent-workflow]]: ponytail for all coding, Haiku/Sonnet routing by complexity, pipeline, why AGENTS.md warns "NOT the Next.js you know", industry reference.
-- [[ver3-redesign]]: ver 3.0 goal, Atlas / warp / X-ray concept, look, home sections (hero scene, rebuilt Experience, Tech stack, Services, Atlas background), drag cursor, rules.
+- [[ver3-redesign]]: ver 3.0 goal, Atlas / warp / X-ray concept, look, home sections (hero scene, rebuilt Experience, Tech stack, Services, Atlas background), drag cursor, polish fixes #12 to #20, rules.
 - [[versioning-and-archives]]: `/`, `/v2`, `/v1`, noindex, protection rules.
 - [[ver3-build-process]]: phases and merge commits, per-phase checks, gotchas.
 - [[ver3-owner-decisions]]: the owner's content, design and performance decisions.
@@ -32,3 +32,4 @@ Schema and operations: `vault/CLAUDE.md`. Chronology: [[log]].
 - [[2026-11-27-hero-scene-rebuild]]
 - [[2026-11-27-issues-2-to-10]]
 - [[2026-11-27-issues-5-6-7-11-redesign]]
+- [[2026-11-27-issues-12-to-20-polish]]
