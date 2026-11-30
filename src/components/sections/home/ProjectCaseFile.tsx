@@ -19,13 +19,14 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
   const stage = useRef<HTMLDivElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const { scrollTo } = useScroll();
   const n = projects.length;
 
   useGSAP(
     () => {
       const el = stage.current;
-      if (!el) return;
+      if (!el || n < 2) return; // a single project has nothing to swap, so it does not pin
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         el.dataset.pinned = "true";
@@ -89,7 +90,8 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
           <article
             key={p.id}
             data-active={i === active}
-            className="rounded-xl border border-line bg-[#0b0b10] px-5 py-5 transition-[opacity,translate] duration-500 group-data-[pinned=true]:col-start-1 group-data-[pinned=true]:row-start-1 group-data-[pinned=true]:px-8 group-data-[pinned=true]:py-7 group-data-[pinned=true]:data-[active=false]:pointer-events-none group-data-[pinned=true]:data-[active=false]:translate-y-4 group-data-[pinned=true]:data-[active=false]:opacity-0"
+            data-lenis-prevent
+            className="rounded-xl border border-line bg-[#0b0b10] px-5 py-5 transition-[opacity,translate] duration-500 group-data-[pinned=true]:col-start-1 group-data-[pinned=true]:row-start-1 group-data-[pinned=true]:px-8 group-data-[pinned=true]:py-7 group-data-[pinned=true]:max-h-[82svh] group-data-[pinned=true]:overflow-y-auto group-data-[pinned=true]:data-[active=false]:pointer-events-none group-data-[pinned=true]:data-[active=false]:translate-y-4 group-data-[pinned=true]:data-[active=false]:opacity-0"
           >
             <p className="mono-label text-mute">
               Project {pad(i + 1)} / {pad(n)}
@@ -105,11 +107,47 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
                 {h.label}
               </p>
             ))}
-            <ul className="mt-5 grid max-w-2xl gap-2.5 text-[15px] leading-normal text-[#b9b8c6]">
-              {p.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
+            {p.story && open[p.id] ? (
+              <div id={`story-${p.id}`} className="mt-5 max-w-2xl text-[15px] leading-normal text-[#b9b8c6]">
+                <p className="font-serif text-[1.15em] text-ink italic">{p.story.lead}</p>
+                {p.story.paragraphs.map((t) => (
+                  <p key={t} className="mt-3">
+                    {t}
+                  </p>
+                ))}
+                {p.story.facts ? (
+                  <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                    {p.story.facts.map((f) => (
+                      <div key={f.label} className="max-w-[16rem]">
+                        <dt className="font-display text-xl font-extrabold text-lime">{f.value}</dt>
+                        <dd className="text-[12.5px] text-mute">{f.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </div>
+            ) : (
+              <ul className="mt-5 grid max-w-2xl gap-2.5 text-[15px] leading-normal text-[#b9b8c6]">
+                {p.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            )}
+            {p.story ? (
+              <button
+                type="button"
+                data-cursor="hover"
+                aria-expanded={!!open[p.id]}
+                aria-controls={`story-${p.id}`}
+                onClick={() => {
+                  setOpen((o) => ({ ...o, [p.id]: !o[p.id] }));
+                  requestAnimationFrame(() => ScrollTrigger.refresh());
+                }}
+                className="mono-label mt-4 text-lime underline-offset-4 hover:underline"
+              >
+                {open[p.id] ? "Back to summary" : "Read the case study"}
+              </button>
+            ) : null}
             <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech used">
               {p.stack.map((t) => (
                 <li

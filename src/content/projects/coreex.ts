@@ -40,6 +40,8 @@ export const coreex: Project = {
     { value: "49", label: "MCP tools" },
     { value: "30", label: "tagged releases, as of November 2026" },
     { value: "14", label: "ADRs" },
+    // CV v6: more than 1,600 automated tests (JUnit with Testcontainers, Vitest, Playwright).
+    { value: "1,600+", label: "automated tests" },
   ],
   xray: "deep",
   caseStudy: {
@@ -97,7 +99,7 @@ export const coreex: Project = {
         // DRAFT: figures verified against the repo on 2026-11-26. The owner's "what I learned" is still needed.
         lead: "CoreEx is live as an invite-only demo and had shipped 30 tagged releases in its first four weeks (as of November 2026).",
         paragraphs: [
-          "As of November 2026 (28 October to 25 November) the project went from v0.1.0 to v0.23.1, with 14 architecture decision records, 49 MCP tools and CI on every pull request: build, OpenAPI and client drift checks, typecheck, lint, and unit, API and end-to-end tests.", // DRAFT (git tags, docs/adr, README)
+          "As of November 2026 (28 October to 25 November) the project went from v0.1.0 to v0.23.1, with 14 architecture decision records, 49 MCP tools and CI on every pull request: build, OpenAPI and client drift checks, typecheck, lint, and unit, API and end-to-end tests. More than 1,600 automated tests cover it (JUnit with Testcontainers on real PostgreSQL, Vitest and Playwright), and row-level security is on all 44 tables, enforced by a schema test.", // DRAFT (git tags, docs/adr, README, CV v6)
         ],
         draft: true,
       },

@@ -177,6 +177,8 @@ export interface ExperienceProject {
   points: string[];
   /** Key numbers shown in lime. Each must carry its own qualifier in `label`. */
   highlights?: Stat[];
+  /** Longer write-up shown when the visitor opens "Read the case study". Figures must match the CV. */
+  story?: { lead: string; paragraphs: string[]; facts?: Stat[] };
 }
 
 export interface ExperienceEntry {
