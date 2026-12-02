@@ -24,13 +24,6 @@
   .hero-floor { animation: none; }
 }
 
-.footer-wordmark {
-  background: linear-gradient(180deg, #ecebf3 0%, #2a2840 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .card-shine {
   background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 123, 255, 0.18), transparent 45%);
 }

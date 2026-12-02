@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useScroll } from "@/components/motion/ScrollProvider";
 import type { ExperienceProject } from "@/content/types";
@@ -52,6 +52,26 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
     { scope: stage, dependencies: [n] },
   );
 
+  // Pinned: the wheel scrolls the page, except over an overflowing active card, which scrolls itself
+  // until it hits its top or bottom and then hands the wheel back to the page.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (el.dataset.pinned !== "true") return;
+      const card = el.querySelector<HTMLElement>('article[data-active="true"]');
+      if (!card || !card.contains(e.target as Node) || card.scrollHeight <= card.clientHeight + 1) return;
+      const atTop = card.scrollTop <= 0;
+      const atEnd = card.scrollTop + card.clientHeight >= card.scrollHeight - 1;
+      if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atEnd)) return;
+      e.preventDefault();
+      e.stopPropagation(); // keep Lenis (listening on window) out of it
+      card.scrollTop += e.deltaY;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
   const go = (i: number) => {
     const st = trigger.current;
     if (st) scrollTo(st.start + ((st.end - st.start) * (i + 0.5)) / n);
@@ -60,7 +80,7 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
   return (
     <div
       ref={stage}
-      className="group mt-6 grid gap-4 md:grid-cols-[210px_1fr] md:gap-8 data-[pinned=true]:min-h-[58svh] data-[pinned=true]:content-start"
+      className="group mt-6 grid gap-4 data-[pinned=true]:grid-cols-[210px_1fr] md:gap-8 data-[pinned=true]:min-h-[58svh] data-[pinned=true]:content-start"
     >
       {/* The real heading scrolls away once pinned, so repeat the section + company inside the pinned stage. */}
       <p className="mono-label hidden text-mute group-data-[pinned=true]:block md:col-span-2">
@@ -90,7 +110,6 @@ export function ProjectCaseFile({ projects, heading }: { projects: ExperiencePro
           <article
             key={p.id}
             data-active={i === active}
-            data-lenis-prevent
             className="rounded-xl border border-line bg-[#0b0b10] px-5 py-5 transition-[opacity,translate] duration-500 group-data-[pinned=true]:col-start-1 group-data-[pinned=true]:row-start-1 group-data-[pinned=true]:px-8 group-data-[pinned=true]:py-7 group-data-[pinned=true]:max-h-[82svh] group-data-[pinned=true]:overflow-y-auto group-data-[pinned=true]:data-[active=false]:pointer-events-none group-data-[pinned=true]:data-[active=false]:translate-y-4 group-data-[pinned=true]:data-[active=false]:opacity-0"
           >
             <p className="mono-label text-mute">

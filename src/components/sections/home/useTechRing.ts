@@ -58,8 +58,15 @@ export function useTechRing(
         W = stage.offsetWidth;
         H = stage.offsetHeight;
         info.forEach((t) => {
-          t.cx = t.el.offsetLeft + t.el.offsetWidth / 2;
-          t.cy = t.el.offsetTop + t.el.offsetHeight / 2;
+          // offsetLeft/Top are relative to the tile's offsetParent (the group card), so walk up to the stage.
+          let x = 0;
+          let y = 0;
+          for (let n: HTMLElement | null = t.el; n && n !== stage; n = n.offsetParent as HTMLElement | null) {
+            x += n.offsetLeft;
+            y += n.offsetTop;
+          }
+          t.cx = x + t.el.offsetWidth / 2;
+          t.cy = y + t.el.offsetHeight / 2;
         });
       };
 
