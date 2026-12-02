@@ -1,7 +1,7 @@
 ---
 type: decision
-updated: 2026-11-27
-sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
+updated: 2026-11-30
+sources: [raw/sessions/2026-11-29-project-handoff-screenshots.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-hero-scene-rebuild.md, raw/sessions/2026-11-27-issues-2-to-10.md, raw/sessions/2026-11-27-issues-5-6-7-11-redesign.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md, raw/sessions/2026-11-30-nm-media-case-studies-and-launch.md]
 ---
 # Ver 3.0 owner decisions
 
@@ -9,7 +9,8 @@ Decisions made by the owner while designing and reviewing [[ver3-redesign]].
 
 ## Positioning and content
 - Headline "Full-Stack Developer | AI Engineer". Five projects only ([[projects-showcase]]). No CGPA or language levels, no phone number on the site, employer NM Media named with generic project names and no client names.
-- **No CV download and no `/resume`** (decided 2026-11-26): CV v5 contains a phone number.
+- **No CV download and no `/resume`** (decided 2026-11-26, repeated 2026-11-30 for CV v6): the CV contains a phone number. The owner briefly asked for a `Leow-Kai-Wen-CV-02.pdf` download and then withdrew it.
+- **NM Media work and the final year project are expandable case studies inside Experience** (2026-11-30), not `/projects/[slug]` pages. Content comes from section 10 of the project reports checked against CV v6; where they disagree the CV wins, and figures not in the CV are left out.
 - **No years** shown on projects. **No LinkedIn** button (none exists). **No reply-time line.**
 - **AI-agent method** (directing coding agents while owning architecture, review, tests and deployment) is stated **only in About**; project pages use neutral wording such as "Product decisions, architecture, review, tests and releases".
 - CoreEx is shown publicly with its GitHub and invite-only demo links. Moonwave, Brickly and PetCare are design exercises with sample content (not client work); their three public repo links stay. AsteroidUI links to its live site.
@@ -55,9 +56,16 @@ From the owner's review screenshots ([[2026-11-27-issues-12-to-20-polish]]).
 - Services should be an overview that fits one screen instead of scrolling.
 - Process choice: fix each with a Haiku 5.5 subagent, commit per issue, no checking during the fixes; verification, push and closing came afterwards on request.
 
+## Project facts confirmed 2026-11-29
+- The CoreEx Chat screenshot is a labelled mock (sample answer, visible banner, captioned as an illustration). Retake it with a real model key later if wanted.
+- PetCare's design is not the owner's: it is a reference design rebuilt in code, and the site must not claim the design.
+- Moonwave's and Brickly's hero videos were made with Higgsfield. Moonwave does not use GSAP or Motion.
+See [[2026-11-29-project-handoff-screenshots]].
+
 ## History
 - 2026-11-27: "#5, #6 and #7 skipped for now, #11 not started" is out of date; all four were done in a later session (see above).
 
 ## Not yet decided
 Placeholders do not fail the production build; they are listed by `npm run check:launch` instead (decide before launch). See [[open-follow-ups]] for the issues the owner raised on 2026-11-27.
 - 2026-11-27: the hero X-ray lens cursor in "Hero (2026-11-27)" and the line "Atlas + kinetic warp + X-ray concept" are partly superseded: the lens was removed from the hero (#13). See [[2026-11-27-issues-12-to-20-polish]].
+- 2026-11-30: the CV v5 CoreEx remark (44 / 24 / 13) is stale; CV v6 now agrees with 49 / 30 / 14 and adds 1,600+ tests. See [[2026-11-30-nm-media-case-studies-and-launch]].

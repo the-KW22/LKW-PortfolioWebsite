@@ -1,7 +1,7 @@
 ---
 type: architecture
-updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md]
+updated: 2026-11-30
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-issues-12-to-20-polish.md, raw/sessions/2026-11-30-nm-media-case-studies-and-launch.md]
 ---
 # Deployment (Vercel)
 
@@ -21,3 +21,4 @@ Analytics and Speed Insights are wired in the layout. Launch (merge to `main`) i
 
 ## Debugging a preview (2026-11-27)
 Preview URLs sit behind Vercel Authentication (a plain request returns 302). The Vercel MCP tool `web_fetch_vercel_url` fetches such a page by creating a temporary share link (about 23 hours), so ask the owner first. The GitHub deployment status (`gh api repos/<owner>/<repo>/deployments/<id>/statuses`) shows whether a commit's preview built. If the served HTML contains the new classes, the code is live and the fix itself is the problem; otherwise suspect a stale tab or an older deployment URL ([[2026-11-27-issues-12-to-20-polish]]).
+- 2026-11-30: `redesign-v3` was pushed to `origin/main` (`a47da3a..d43c82d`, fast-forward). The domain follows `main`, so a production build should have started; it was not checked. See [[2026-11-30-nm-media-case-studies-and-launch]].

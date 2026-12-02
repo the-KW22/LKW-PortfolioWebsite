@@ -39,3 +39,13 @@
 - Created: sources/2026-11-27-issues-12-to-20-polish
 - Updated: ver3-redesign, ver3-owner-decisions, agent-workflow, code-quality, deployment-vercel, open-follow-ups, index
 - Notes: the hero X-ray lens in ver3-redesign and ver3-owner-decisions, and the push state in open-follow-ups (`bc610d9..8156816`), are recorded under `## History`.
+
+## [2026-11-29] ingest | 2026-11-29-project-handoff-screenshots
+- Created: sources/2026-11-29-project-handoff-screenshots
+- Updated: projects-showcase, image-pipeline, ver3-owner-decisions, open-follow-ups, index
+- Notes: "screenshots still to be supplied" (projects-showcase, image-pipeline, open-follow-ups), the old push state in open-follow-ups, and PetCare as the owner's Figma design are recorded under `## History`.
+
+## [2026-11-30] ingest | 2026-11-30-nm-media-case-studies-and-launch
+- Created: sources/2026-11-30-nm-media-case-studies-and-launch
+- Updated: projects-showcase, ver3-owner-decisions, overview, versioning-and-archives, deployment-vercel, open-follow-ups, index
+- Notes: "live is still ver 2.0" (overview), "`/` is ver 2.0 on `main`" (versioning-and-archives), the open Phase 10 merge and the `711af03` push state (open-follow-ups) are recorded under `## History`. The "no CV download" decision was confirmed for CV v6.

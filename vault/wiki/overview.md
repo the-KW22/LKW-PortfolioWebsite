@@ -1,15 +1,15 @@
 ---
 type: overview
-updated: 2026-11-27
-sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md]
+updated: 2026-11-30
+sources: [raw/sessions/2026-11-25-lint-webp-cleanup.md, raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-27-agent-workflow.md, raw/sessions/2026-11-30-nm-media-case-studies-and-launch.md]
 ---
 # Overview
 
 Personal portfolio of Leow Kai Wen (Full-Stack Developer | AI Engineer, Kuala Lumpur). Repo: `the-KW22/LKW-PortfolioWebsite` (local folder `portfolio-website-ver-2.0`). Deployed on Vercel ([[deployment-vercel]]).
 
-## Status (2026-11-27)
-- **Live (`main`, lkw22studio.com):** still ver 2.0 until launch.
-- **In progress:** ver 3.0 on branch `redesign-v3` (pushed, preview building): a one-page Atlas / warp / X-ray site. See [[ver3-redesign]], [[ver3-build-process]], [[ver3-owner-decisions]].
+## Status (2026-11-30)
+- **`main` (lkw22studio.com):** ver 3.0 was pushed to `main` on 2026-11-30 (`d43c82d`, fast-forward from `redesign-v3`). That the production deployment is serving it is not yet confirmed.
+- **Ver 3.0:** a one-page Atlas / warp / X-ray site; owner fixes and draft-text approval still to come. See [[ver3-redesign]], [[ver3-build-process]], [[ver3-owner-decisions]].
 - **Archives:** ver 1.0 at `/v1` and ver 2.0 at `/v2`, noindex ([[versioning-and-archives]]).
 
 ## Stack
@@ -25,3 +25,4 @@ See [[site-structure]], [[projects-showcase]], [[seo-and-metadata]], [[contact-f
 
 ## History
 - 2026-11-27: previously described as a "fresh-graduate Full Stack Developer" on `main` (ver 2.0 only). The stack line no longer lists `ogl` (it is not a direct dependency in `package.json`) or the shadcn-style `ui/` folder (ver 2.0 components moved into the `/v2` archive or were deleted in ver 3.0 Phases 0 and 1). See [[2026-11-27-ver3-redesign-build]].
+- 2026-11-30: "Live is still ver 2.0 until launch" is out of date; ver 3.0 was pushed to `main`. See [[2026-11-30-nm-media-case-studies-and-launch]].
