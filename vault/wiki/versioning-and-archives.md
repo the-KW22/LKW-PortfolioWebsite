@@ -1,7 +1,7 @@
 ---
 type: decision
-updated: 2026-11-27
-sources: [raw/sessions/2026-11-27-ver3-redesign-build.md]
+updated: 2026-11-30
+sources: [raw/sessions/2026-11-27-ver3-redesign-build.md, raw/sessions/2026-11-30-nm-media-case-studies-and-launch.md]
 ---
 # Versioning and archives
 
@@ -9,7 +9,7 @@ sources: [raw/sessions/2026-11-27-ver3-redesign-build.md]
 
 | URL | What it is | Where it lives |
 |---|---|---|
-| `/` | newest site (ver 3.0 once launched; ver 2.0 on `main` today) | `src/app/(site)/` |
+| `/` | newest site (ver 3.0; on `main` since 2026-11-30) | `src/app/(site)/` |
 | `/v2` | frozen copy of ver 2.0 with its own root layout | `src/app/v2/`, assets `public/v2/`, git tag `v2` |
 | `/v1` | original Vite site (base `/v1/`) | built output in `public/v1/`, served by the rewrite `/v1` -> `/v1/index.html` in `next.config.ts` |
 
@@ -27,3 +27,6 @@ GitHub repo `the-KW22/LKW-PortfolioWebsite` (the old ver-1.0 repo was deleted; t
 The ver 2.0 archive still serves its own old résumé PDF at `/v2/document/LeowKaiWen-Resume.pdf`; it may contain a phone number (see [[open-follow-ups]]).
 
 Related: [[ver3-redesign]], [[site-structure]].
+
+## History
+- 2026-11-30: `/` on `main` was ver 2.0 until `redesign-v3` was fast-forwarded onto `main`. See [[2026-11-30-nm-media-case-studies-and-launch]].
